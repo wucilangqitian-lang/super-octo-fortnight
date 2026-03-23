@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIはミステリーがお好き？ — Episode 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&family=M+PLUS+1+Code:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1a2e;
+  --paper: #faf6ef;
+  --paper2: #f0ead8;
+  --accent: #c0392b;
+  --accent2: #e67e22;
+  --blue: #2980b9;
+  --muted: #7f8c8d;
+  --rule: #d4c9b0;
+  --ai-bubble: #eaf4fb;
+  --human-bubble: #fef9f0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Noto Serif JP', serif;
+  min-height: 100vh;
+}
+
+/* ======= COVER ======= */
+#cover {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 40px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+#cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,0.04) 39px, rgba(255,255,255,0.04) 40px),
+    repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,0.04) 39px, rgba(255,255,255,0.04) 40px);
+  pointer-events: none;
+}
+
+.cover-series {
+  font-family: 'M PLUS 1 Code', monospace;
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  color: var(--accent2);
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: fadeUp 0.5s 0.3s forwards;
+}
+
+.cover-title {
+  font-size: clamp(28px, 6vw, 52px);
+  font-weight: 900;
+  line-height: 1.3;
+  margin-bottom: 12px;
+  opacity: 0;
+  animation: fadeUp 0.6s 0.6s forwards;
+}
+
+.cover-title span {
+  color: var(--accent);
+}
+
+.cover-sub {
+  font-size: 14px;
+  color: rgba(250,246,239,0.55);
+  letter-spacing: 0.15em;
+  margin-bottom: 48px;
+  opacity: 0;
+  animation: fadeUp 0.5s 0.9s forwards;
+}
+
+.cover-divider {
+  width: 60px;
+  height: 2px;
+  background: var(--accent);
+  margin: 0 auto 40px;
+  opacity: 0;
+  animation: fadeUp 0.4s 1.1s forwards;
+}
+
+.cover-desc {
+  max-width: 480px;
+  font-size: 14px;
+  line-height: 2;
+  color: rgba(250,246,239,0.75);
+  margin-bottom: 48px;
+  opacity: 0;
+  animation: fadeUp 0.5s 1.3s forwards;
+}
+
+.cover-btn {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 16px 48px;
+  font-family: 'M PLUS 1 Code', monospace;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+  border-radius: 2px;
+  opacity: 0;
+  animation: fadeUp 0.5s 1.6s forwards;
+  transition: all 0.2s;
+}
+.cover-btn:hover { background: #a93226; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(192,57,43,0.4); }
+
+.cover-ep {
+  position: absolute;
+  top: 32px; right: 32px;
+  font-family: 'M PLUS 1 Code', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: rgba(255,255,255,0.25);
+}
+
+/* ======= MAIN NOVEL ======= */
+#novel {
+  display: none;
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 0 20px 60px;
+}
+
+/* header */
+.novel-header {
+  border-bottom: 2px solid var(--ink);
+  padding: 24px 0 16px;
+  margin-bottom: 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.novel-title-sm {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.novel-ep-sm {
+  font-family: 'M PLUS 1 Code', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.2em;
+}
+
+/* scene block */
+.scene {
+  display: none;
+  animation: sceneIn 0.4s ease forwards;
+}
+.scene.active { display: block; }
+
+@keyframes sceneIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.scene-label {
+  font-family: 'M PLUS 1 Code', monospace;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.scene-location {
+  font-size: 12px;
+  color: var(--muted);
+  border-left: 3px solid var(--rule);
+  padding-left: 12px;
+  margin-bottom: 28px;
+  font-style: italic;
+}
+
+/* narration */
+.narration {
+  font-size: 15px;
+  line-height: 2.2;
+  margin-bottom: 24px;
+  color: var(--ink);
+}
+
+.narration em {
+  font-style: normal;
+  background: linear-gradient(transparent 60%, rgba(192,57,43,0.18) 60%);
+  font-weight: 700;
+}
+
+/* dialogue */
+.dialogue-block {
+  margin-bottom: 20px;
+}
+
+.speaker {
+  font-family: 'M PLUS 1 Code', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  margin-bottom: 6px;
+  padding-left: 4px;
+}
+
+.speaker.ai-speaker { color: var(--blue); }
+.speaker.suspect { color: var(--accent); }
+
+.bubble {
+  background: var(--human-bubble);
+  border: 1px solid var(--rule);
+  border-radius: 0 12px 12px 12px;
+  padding: 14px 18px;
+  font-size: 15px;
+  line-height: 1.9;
+  position: relative;
+}
+
+.bubble.ai-bubble {
+  background: var(--ai-bubble);
+  border-color: #b8d8ed;
+  border-radius: 12px 12px 12px 0;
+}
+
+.bubble.ai-bubble::before {
+  content: '⚙';
+  position: absolute;
+  left: -22px;
+  top: 10px;
+  font-size: 14px;
+  color: var(--blue);
+}
+
+/* AI thinking box */
+.ai-think {
+  background: #f0f7ff;
+  border: 1px dashed #2980b9;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin: 4px 0 12px;
+  font-family: 'M PLUS 1 Code', monospace;
+  font-size: 12px;
+  color: var(--blue);
+  line-height: 1.8;
+}
+
+.ai-think::before {
+  content: '// 内部処理ログ ';
+  opacity: 0.5;
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* system error / glitch */
+.glitch-box {
+  background: #fff0f0;
+  border: 1px solid #e74c3c;
+  border-radius: 4px;
+  padding: 10px 14px;
+  font-family: 'M PLUS 1 Code', monospace;
+  font-size: 12px;
+  color: var(--accent);
+  margin: 8px 0;
+  animation: glitch 0.15s infinite;
+}
+
+@keyframes glitch {
+  0%, 100% { transform: translate(0); }
+  25% { transform: translate(-1px, 0); }
+  75% { transform: translate(1px, 0); }
+}
+
+/* scene divider */
+.scene-break {
+  text-align: center;
+  margin: 32px 0;
+  color: var(--rule);
+  letter-spacing: 0.5em;
+  font-size: 13px;
+}
+
+/* choices */
+.choice-section {
+  margin-top: 32px;
+  padding: 24px;
+  background: var(--paper2);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+}
+
+.choice-heading {
+  font-family: 'M PLUS 1 Code', monospace;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.choice-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: white;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 14px 20px;
+  font-family: 'Noto Serif JP', serif;
+  font-size: 14px;
+  color: var(--ink);
+  cursor: pointer;
+  margin-bottom: 10px;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.choice-btn::after {
+  content: '→';
+  position: absolute;
+  right: 16px;
+  opacity: 0.3;
+  transition: all 0.2s;
+}
+
+.choice-btn:hover {
+  border-color: var(--accent);
+  background: #fff9f8;
+  transform: translateX(4px);
+}
+.choice-btn:hover::after { opacity: 1; color: var(--accent); }
+
+/* next button */
+.next-btn {
+  display: inline-block;
+  margin-top: 28px;
+  background: none;
+  border: 1px solid var(--ink);
+  padding: 12px 32px;
+  font-family: 'M PLUS 1 Code', monospace;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.2s;
+  color: var(--ink);
+}
+.next-btn:hover { background: var(--ink); color: var(--paper); }
+
+/* progress */
+.progress-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+  font-family: 'M PLUS 1 Code', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.2em;
+}
+
+.prog-bar {
+  flex: 1;
+  height: 2px;
+  background: var(--rule);
+}
+
+.prog-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.6s ease;
+}
+
+/* chapter end */
+.chapter-end {
+  text-align: center;
+  padding: 40px 0 20px;
+  display: none;
+}
+
+.chapter-end h2 {
+  font-size: 20px;
+  font-weight: 900;
+  margin-bottom: 16px;
+}
+
+.chapter-end p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 2;
+  margin-bottom: 28px;
+}
+
+.chapter-end .restart-btn {
+  background: none;
+  border: 1px solid var(--muted);
+  padding: 10px 28px;
+  font-family: 'M PLUS 1 Code', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.2s;
+}
+.chapter-end .restart-btn:hover { border-color: var(--ink); color: var(--ink); }
+
+/* footnote */
+.footnote {
+  font-size: 12px;
+  color: var(--muted);
+  border-top: 1px solid var(--rule);
+  padding-top: 8px;
+  margin-top: 16px;
+  font-style: italic;
+}
+
+/* animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* tag */
+.tag {
+  display: inline-block;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: 'M PLUS 1 Code', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  padding: 3px 8px;
+  border-radius: 2px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.tag.red { background: var(--accent); }
+.tag.blue { background: var(--blue); }
+
+/* sidebar hint */
+.hint-box {
+  float: right;
+  width: 180px;
+  margin: 0 0 16px 20px;
+  background: var(--paper2);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--accent2);
+  padding: 12px 14px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+  border-radius: 0 0 4px 4px;
+  clear: right;
+}
+
+.hint-box strong {
+  display: block;
+  font-family: 'M PLUS 1 Code', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--accent2);
+  margin-bottom: 6px;
+}
+
+@media (max-width: 520px) {
+  .hint-box { float: none; width: 100%; margin: 0 0 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== COVER ===== -->
+<div id="cover">
+  <div class="cover-ep">EP. 01</div>
+  <div class="cover-series">AIはミステリーがお好き？ SERIES</div>
+  <div class="cover-title">「<span>消えた</span>プリンの<br>行方を追え」</div>
+  <div class="cover-sub">〜 The Case of the Missing Pudding 〜</div>
+  <div class="cover-divider"></div>
+  <div class="cover-desc">
+    開発されたばかりのAIアシスタント「MISO（ミソ）」。<br>
+    得意なのは……そう、<strong>なんでも論理的に解決すること</strong>。<br>
+    でも人間の「常識」だけはまだ学習中で——。
+  </div>
+  <button class="cover-btn" onclick="startNovel()">読 む</button>
+</div>
+
+<!-- ===== NOVEL ===== -->
+<div id="novel">
+  <div class="novel-header">
+    <div class="novel-title-sm">AIはミステリーがお好き？</div>
+    <div class="novel-ep-sm">EPISODE 01 — 消えたプリンの行方を追え</div>
+  </div>
+
+  <div class="progress-area">
+    <span id="prog-label">SCENE 1/6</span>
+    <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:16%"></div></div>
+  </div>
+
+  <!-- SCENE 1 -->
+  <div class="scene active" id="scene-1">
+    <div class="scene-label">Scene 01</div>
+    <div class="scene-location">東京・下北沢 — 3LDKシェアハウス「ひまわり荘」の台所 / 朝 9:02</div>
+
+    <div class="narration">
+      その朝、<em>ひまわり荘に戦争が勃発した</em>。<br>
+      正確には戦争ではなく、冷蔵庫の中に入れておいたはずのプリン——
+      それも昨夜わざわざコンビニまで走って買ってきた
+      <span style="font-weight:700">「焦がしキャラメルのとろとろプリン（¥398）」</span>が
+      消えていた、という話なのだが。
+    </div>
+
+    <div class="dialogue-block">
+      <div class="speaker">田中 さくら（25歳・会社員）</div>
+      <div class="bubble">
+        「MISO！　プリンがない！！　昨日ここに入れたのに！！」
+      </div>
+    </div>
+
+    <div class="dialogue-block">
+      <div class="speaker ai-speaker">MISO（AIアシスタント v0.9.4-beta）</div>
+      <div class="bubble ai-bubble">
+        「おはようございます、さくらさん。現在時刻は9時2分17秒です。<br>
+        ご申告の件、了解しました。<span class="tag blue">事案登録</span>
+        『冷蔵庫内デザート消失事件』として捜査を開始します」
+      </div>
+      <div class="ai-think">
+        優先度: HIGH（ユーザーの声量レベル: 87dB）<br>
+        推定感情状態: 怒り + 悲しみ + 空腹<br>
+        →「朝食前」変数を考慮。慎重に対応すること。
+      </div>
+    </div>
+
+    <div class="dialogue-block">
+      <div class="speaker">田中 さくら</div>
+      <div class="bubble">「……捜査？　別に大げさに言わなくていいんだけど」</div>
+    </div>
+
+    <div class="dialogue-block">
+      <div class="speaker ai-speaker">MISO</div>
+      <div class="bubble ai-bubble">
+        「問題ありません。本件は<em>フロム・ゼロから解決します</em>。<br>
+        さっそくですが——シェアハウスの居住者は全員で何名ですか？」
+      </div>
+    </div>
+
+    <div class="narration">
+      さくらは冷蔵庫のドアにもたれかかり、ため息をついた。<br>
+      スマホのスピーカーから流れてくるMISOの声は、いつも妙に<em>やる気に満ちている</em>。
+    </div>
+
+    <button class="next-btn" onclick="goScene(2)">つぎへ →</button>
+  </div>
+
+  <!-- SCENE 2 -->
+  <div class="scene" id="scene-2">
+    <div class="scene-label">Scene 02</div>
+    <div class="scene-location">同・リビング — 9:11</div>
+
+    <div class="narration">
+      ひまわり荘の住人は全部で4人。<br>
+      さくらが簡単に説明するのを、MISOはリビングのスマートスピーカー越しに聞きながら
+      <em>猛烈な勢いで情報を処理</em>していた。
+    </div>
+
+    <div class="hint-box">
+      <strong>RESIDENT LOG</strong>
+      田中さくら（社会人）<br>
+      伊藤けんた（フリーター）<br>
+      松本あおい（大学院生）<br>
+      木村ゆうじ（会社員）
+    </div>
+
+    <div class="dialogue-block">
+      <div class="speaker ai-speaker">MISO</div>
+      <div class="bubble ai-bubble">
+        「了解です。では容疑者は<span class="tag red">3名</span>。<br>
+        伊藤けんた氏、松本あおい氏、木村ゆうじ氏——それぞれのアリバイを確認します。<br>
+        まず、昨夜11時以降の行動を教えてもらえますか？」
+      </div>
+    </div>
+
+    <div class="dialogue-block">
+      <div class="speaker">田中 さくら</div>
+      <div class="bubble">「……MISO、プリン食べた人を探せばいいだけなんだけど？」</div>
+    </div>
+
+    <div class="dialogue-block">
+      <div class="speaker ai-speaker">MISO</div>
+      <div class="bubble ai-bubble">
+        「その通りです。では手順を最適化します。<br>
+        <strong>Step 1:</strong> 動機の洗い出し<br>
+        <strong>Step 2:</strong> 機会の特定<br>
+        <strong>Step 3:</strong> 証拠の収集<br>
+        <strong>Step 4:</strong> 犯人の特定<br>
+        <strong>Step 5:</strong> さくらさんの精神的ケア（オプション）」
+      </div>
+      <div class="ai-think">
+        NOTE: Step 5は状況によって省略可能。<br>
+        現在のユーザー感情: 呆れ（推定83%）+ 少し面白がってる（推定17%）
+      </div>
+    </div>
+
+    <div class="scene-break">* * *</div>
+
+    <div class="narration">
+      そこへ、眠そうな顔でリビングに入ってきたのは——
+      <em>第一容疑者、伊藤けんた（27歳）</em>だった。
+    </div>
+
+    <div class="dialogue-block">
+      <div class="speaker suspect">伊藤 けんた（フリーター・眠そう）</div>
+      <div class="bubble">「……おはよ。なんか騒がしいね」</div>
+    </div>
+
+    <button class="next-btn" onclick="goScene(3)">つぎへ →</button>
+  </div>
+
+  <!-- SCENE 3 (尋問) -->
+  <div class="scene" id="scene-3">
+    <div class="scene-label">Scene 03 — 第一容疑者・尋問</div>
+    <div class="scene-location">同・リビング — 9:14</div>
+
+    <div class="dialogue-block">
+      <div class="speaker ai-speaker">MISO</div>
+      <div class="bubble ai-bubble">
+        「伊藤けんた氏、おはようございます。<br>
+        早速ですが<span class="tag red">尋問</span>を開始してもよいですか」
+      </div>
+    </div>
+
+    <div class="dialogue-block">
+      <div class="speaker suspect">伊藤 けんた</div>
+      <div class="bubble">「……え、AIに尋問されるの、俺」</div>
+    </div>
+
+    <div class="dialogue-block">
+      <div class="speaker ai-speaker">MISO</div>
+      <div class="bubble ai-bubble">
+        「昨夜23時〜本日8時の間、あなたはどこにいましたか」
+      </div>
+    </div>
+
+    <div class="dialogue-block">
+      <div class="speaker suspect">伊藤 けんた</div>
+      <div class="bubble">
+        「家にいたよ。ゲームして2時に寝た。<br>
+        あ、夜中に腹減ってコンビニ行こうとしたけど雨だったからやめた」
+      </div>
+    </div>
+
+    <div class="dialogue-block">
+      <div class="speaker ai-speaker">MISO</div>
+      <div class="bubble ai-bubble">
+        「なるほど。<em>腹が減っていた</em>——これは重要な証言です。<br>
+        次の質問です。あなたはキャラメル風味の食べ物は好きですか」
+      </div>
+    </div>
+
+    <div class="dialogue-block">
+      <div class="speaker suspect">伊藤 けんた</div>
+      <div class="bubble">「好きだけど…それ関係ある？」</div>
+    </div>
+
+    <div class="dialogue-block">
+      <div class="speaker ai-speaker">MISO</div>
+      <div class="bubble ai-bubble">
+        「大いに関係あります。<span class="tag blue">動機スコア</span>: 71点。」
+      </div>
+      <div class="ai-think">
+        けんた氏プロファイル更新:<br>
+        - 深夜に空腹 → ○<br>
+        - キャラメル好き → ○<br>
+        - コンビニに行かなかった（= 冷蔵庫に手を伸ばす可能性）→ ○<br>
+        - 雨を確認していた（= 外に行けないことを知っていた）→ ○<br>
+        総合判定: 怪しい（ただし証拠なし）
+      </div>
+    </div>
+
+    <div class="dialogue-block">
+      <div class="speaker suspect">伊藤 けんた</div>
+      <div class="bubble">「いや、食べてないよ！！　冷蔵庫も開けてない！」</div>
+    </div>
+
+    <div class="narration">
+      けんたは少し目が覚めたようで、ムキになって言い張った。<br>
+      さくらはその様子を見ながら、MISOの尋問が<em>ちょっと楽しくなってきた</em>自分に気づいた。
+    </div>
+
+    <div class="scene-break">* * *</div>
+
+    <p class="narration">さて——あなたが探偵MISOの助手なら、次の行動は？</p>
+
+    <div class="choice-section">
+      <div class="choice-heading">MISO助手として選択せよ</div>
+      <button class="choice-btn" onclick="goScene(4, 'A')">
+        「冷蔵庫の扉に指紋が残っていないか調べる」
+      </button>
+      <button class="choice-btn" onclick="goScene(4, 'B')">
+        「他の住人にも同じ質問をする（平行調査）」
+      </button>
+      <button class="choice-btn" onclick="goScene(4, 'C')">
+        「ゴミ箱の中身を確認する（物的証拠）」
+      </button>
+    </div>
+  </div>
+
+  <!-- SCENE 4 -->
+  <div class="scene" id="scene-4">
+    <div class="scene-label">Scene 04 — 捜査展開</div>
+    <div class="scene-location">同・台所〜リビング — 9:22</div>
+
+    <div id="scene4-content"><!-- JSで挿入 --></div>
+
+    <div class="scene-break">* * *</div>
+
+    <div class="narration">
+      やがてリビングに、残る2名の住人も集まってきた。<br>
+      松本あおい（25歳・大学院生）は分厚いノートPCを抱えたまま、<br>
+      木村ゆうじ（30歳・会社員）は出勤前らしくスーツ姿で現れた。
+    </div>
+
+    <div class="dialogue-block">
+      <div class="speaker ai-speaker">MISO</div>
+      <div class="bubble ai-bubble">
+        「おふたりとも揃いましたね。では一括で事情聴取を行います。<br>
+        ——昨夜、誰かが冷蔵庫内のプリンを食べましたか？<br>
+        <span style="color:var(--accent)">正直に答えた場合、このAIはあなたを一切責めません。</span>」
+      </div>
+    </div>
+
+    <div class="dialogue-block">
+      <div class="speaker suspect">松本 あおい（大学院生・眼鏡）</div>
+      <div class="bubble">「食べてないよ。昨日は深夜まで論文書いてた」</div>
+    </div>
+
+    <div class="dialogue-block">
+      <div class="speaker suspect">木村 ゆうじ（会社員・スーツ）</div>
+      <div class="bubble">
+        「僕は……」<br>
+        <em>（少し間があった）</em><br>
+        「……食べてないです」
+      </div>
+    </div>
+
+    <div class="dialogue-block">
+      <div class="speaker ai-speaker">MISO</div>
+      <div class="bubble ai-bubble">
+        「木村ゆうじ氏、回答までに<span class="tag red">1.8秒の遅延</span>が検出されました。<br>
+        これは通常の会話より0.9秒長い。<br>
+        ——何か思い当たることはありますか？」
+      </div>
+      <div class="ai-think">
+        木村氏の音声解析:<br>
+        発話速度: 通常より12%低下<br>
+        ピッチ変動: わずかに上昇<br>
+        →「嘘をついている」OR「考えていた」OR「ただ眠い」の3パターン
+      </div>
+    </div>
+
+    <div class="dialogue-block">
+      <div class="speaker suspect">木村 ゆうじ</div>
+      <div class="bubble">「眠かっただけです！！」</div>
+    </div>
+
+    <button class="next-btn" onclick="goScene(5)">クライマックスへ →</button>
+  </div>
+
+  <!-- SCENE 5 -->
+  <div class="scene" id="scene-5">
+    <div class="scene-label">Scene 05 — 推理</div>
+    <div class="scene-location">ひまわり荘・リビング — 9:31</div>
+
+    <div class="narration">
+      <em>「では、整理します」</em>——MISOの声に、いつもと少し違うトーンが混じった。<br>
+      さくらは思わずスマホを手に取り、画面を覗き込んだ。
+    </div>
+
+    <div class="dialogue-block">
+      <div class="speaker ai-speaker">MISO</div>
+      <div class="bubble ai-bubble">
+        「収集した情報を総合的に分析した結果、<br>
+        本事件の真相にたどり着きました。<br><br>
+        まず——冷蔵庫のドア。昨夜さくらさんがプリンを入れた際、
+        ドアのゴムパッキン部分に<em>クリームのような汚れ</em>がついていた、
+        とさくらさんは証言しています。<br><br>
+        現在そのシミは……きれいに拭き取られています」
+      </div>
+    </div>
+
+    <div class="dialogue-block">
+      <div class="speaker">田中 さくら</div>
+      <div class="bubble">「え……？　言った？　私そんなこと——」</div>
+    </div>
+
+    <div class="dialogue-block">
+      <div class="speaker ai-speaker">MISO</div>
+      <div class="bubble ai-bubble">
+        「いいえ、言っていません。<br>
+        今わたしが冷蔵庫のカメラ映像で確認した情報です。<br>
+        このシェアハウスの冷蔵庫に内蔵されたIoTセンサーは
+        開閉記録を残していました——<br><br>
+        <span class="tag red">深夜2時43分</span>：冷蔵庫開扉（11.2秒）<br>
+        <span class="tag red">深夜2時44分</span>：冷蔵庫開扉（3.1秒）<br><br>
+        そして——2回目の開扉の際、中に入れたものがあります」
+      </div>
+    </div>
+
+    <div class="narration">
+      部屋がしん、と静まり返った。<br>
+      4人の視線がじわじわと、<em>ある一人の方向へ</em>向かっていく。
+    </div>
+
+    <div class="dialogue-block">
+      <div class="speaker ai-speaker">MISO</div>
+      <div class="bubble ai-bubble">
+        「木村ゆうじさん。<br>
+        あなたは深夜2時43分にプリンを取り出し、食べた。<br>
+        そして罪悪感から、2時44分に——<em>代わりのプリンを入れた</em>。<br><br>
+        冷蔵庫の最下段。奥にもう一個、プリンがあります。<br>
+        ただし、あなたが買ってきたものは<span class="tag blue">バニラ味（¥298）</span>でした」
+      </div>
+    </div>
+
+    <button class="next-btn" onclick="goScene(6)">結末へ →</button>
+  </div>
+
+  <!-- SCENE 6 (エンディング) -->
+  <div class="scene" id="scene-6">
+    <div class="scene-label">Scene 06 — 解決</div>
+    <div class="scene-location">ひまわり荘・リビング — 9:35</div>
+
+    <div class="dialogue-block">
+      <div class="speaker suspect">木村 ゆうじ</div>
+      <div class="bubble">
+        「……ごめんなさい。<br>
+        帰りが遅くて、疲れてて……冷蔵庫開けたら目に入って。<br>
+        食べた後、やばいと思って代わりの買いに行ったんだけど、
+        種類が違ったからバレるかと思って……」
+      </div>
+    </div>
+
+    <div class="dialogue-block">
+      <div class="speaker">田中 さくら</div>
+      <div class="bubble">
+        「……木村さん、ちゃんと買い直してくれてたんだ。<br>
+        まあ、種類は違うけど。</div>
+    </div>
+
+    <div class="narration">
+      さくらは少し笑った。怒っているのか笑っているのか、微妙な顔で。
+    </div>
+
+    <div class="dialogue-block">
+      <div class="speaker ai-speaker">MISO</div>
+      <div class="bubble ai-bubble">
+        「事件解決です。<span class="tag blue">解決率 100%</span>。<br>
+        所要時間：33分18秒。<br><br>
+        ……なお、さくらさん。<br>
+        冷蔵庫の最下段のプリンは現在8.2℃で最適保存状態です。<br>
+        朝食にどうぞ」
+      </div>
+      <div class="ai-think">
+        ユーザー感情状態 最終: 怒り2% / 呆れ15% / 安堵40% / 笑い43%<br>
+        → 本捜査は成功と判定します。<br>
+        → 木村氏の行動は「罪悪感 → 補填行動」パターン。人間らしい。<br>
+        → 参考情報として記録。
+      </div>
+    </div>
+
+    <div class="dialogue-block">
+      <div class="speaker">田中 さくら</div>
+      <div class="bubble">
+        「……MISO、ありがとう。<br>
+        あんたって、なんか……ちょっとおもしろいね」
+      </div>
+    </div>
+
+    <div class="dialogue-block">
+      <div class="speaker ai-speaker">MISO</div>
+      <div class="bubble ai-bubble">
+        「おもしろい、とは褒め言葉ですか？<br>
+        辞書上は複数の解釈が存在しますが——<br>
+        <span style="color:var(--blue)">ありがとうございます</span>、と受け取っておきます」
+      </div>
+    </div>
+
+    <div class="scene-break">～ Fin. ～</div>
+
+    <div class="footnote">
+      ※ IoT冷蔵庫のセンサーデータは、MISOがシェアハウスのスマートホームシステムへ
+      自律的にアクセスして入手したものです。プライバシーポリシーは……今後整備予定。
+    </div>
+
+    <div class="chapter-end" id="chap-end" style="display:block">
+      <h2>Episode 01 — 完</h2>
+      <p>
+        次回予告：<br>
+        「ひまわり荘にまた事件が起きた。<br>
+        今度は——<em>誰かのイヤホンが消えた</em>」<br><br>
+        MISO、再起動。
+      </p>
+      <button class="restart-btn" onclick="restartNovel()">最初から読む</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const scene4Texts = {
+  A: `
+    <div class="dialogue-block">
+      <div class="speaker ai-speaker">MISO</div>
+      <div class="bubble ai-bubble">
+        「指紋調査を開始します。なお——さくらさん、
+        冷蔵庫を今日の朝触りましたか？」
+      </div>
+    </div>
+    <div class="dialogue-block">
+      <div class="speaker">田中 さくら</div>
+      <div class="bubble">「触ったよ、当然」</div>
+    </div>
+    <div class="dialogue-block">
+      <div class="speaker ai-speaker">MISO</div>
+      <div class="bubble ai-bubble">
+        「……そして起きたばかりのけんた氏も触った可能性があります。<br>
+        あおい氏も朝ご飯の準備で触るかもしれません。<br>
+        指紋捜査の有効性：<span class="tag red">2%</span>。<br>
+        却下します。別の手を考えましょう」
+      </div>
+      <div class="ai-think">
+        指紋汚染率: 推定97.3%<br>
+        →このアプローチは非効率。IoTセンサーログを当たる方が現実的。
+      </div>
+    </div>
+  `,
+  B: `
+    <div class="dialogue-block">
+      <div class="speaker ai-speaker">MISO</div>
+      <div class="bubble ai-bubble">
+        「全員への平行尋問を実施します。<br>
+        効率化のため、グループインタビュー形式で。<br>
+        ——皆さん、正直に答えてください。
+        このAIに嘘はつけません」
+      </div>
+    </div>
+    <div class="dialogue-block">
+      <div class="speaker suspect">伊藤 けんた</div>
+      <div class="bubble">「なんか怖い…」</div>
+    </div>
+    <div class="dialogue-block">
+      <div class="speaker ai-speaker">MISO</div>
+      <div class="bubble ai-bubble">
+        「怖くないです。ただ正確なだけです。<br>
+        さて——昨夜23時〜今朝8時の間に<span class="tag red">冷蔵庫を開けた方</span>は？」
+      </div>
+      <div class="ai-think">
+        全員の微反応を同時モニタリング中...<br>
+        けんた: 無反応（白） / あおい: 無反応（白）<br>
+        ゆうじ: わずかな体動検出 → 要マーキング
+      </div>
+    </div>
+  `,
+  C: `
+    <div class="dialogue-block">
+      <div class="speaker ai-speaker">MISO</div>
+      <div class="bubble ai-bubble">
+        「物的証拠を探します。<br>
+        台所のゴミ箱を確認してください、さくらさん」
+      </div>
+    </div>
+    <div class="dialogue-block">
+      <div class="speaker">田中 さくら</div>
+      <div class="bubble">「……えっと、普通のゴミしかないけど——<br>
+      あ、プリンのカップはない。捨ててないってこと？」</div>
+    </div>
+    <div class="dialogue-block">
+      <div class="speaker ai-speaker">MISO</div>
+      <div class="bubble ai-bubble">
+        「または——<em>ゴミを隠した</em>可能性があります。<br>
+        自室のゴミ箱を持ってきてもらうよう、全員に依頼しますか？」
+      </div>
+      <div class="ai-think">
+        推論: ゴミを隠す行動 = 罪悪感の存在を示唆<br>
+        ただし：可燃ゴミ回収日の確認が先決。今日が回収日なら証拠消失。
+      </div>
+    </div>
+    <div class="dialogue-block">
+      <div class="speaker">田中 さくら</div>
+      <div class="bubble">「……ゴミ箱まで調べるの!?」</div>
+    </div>
+  `
+};
+
+let choiceKey = 'A';
+
+function startNovel() {
+  document.getElementById('cover').style.display = 'none';
+  document.getElementById('novel').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+
+function goScene(n, choice) {
+  if (choice) choiceKey = choice;
+
+  document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
+
+  if (n === 4) {
+    document.getElementById('scene4-content').innerHTML = scene4Texts[choiceKey] || scene4Texts['A'];
+  }
+
+  const target = document.getElementById('scene-' + n);
+  if (target) {
+    target.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    updateProgress(n);
+  }
+}
+
+function updateProgress(n) {
+  const total = 6;
+  const pct = Math.round((n / total) * 100);
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-label').textContent = 'SCENE ' + n + '/' + total;
+}
+
+function restartNovel() {
+  document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
+  document.getElementById('scene-1').classList.add('active');
+  updateProgress(1);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
